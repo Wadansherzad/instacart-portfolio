@@ -1,0 +1,405 @@
+=== B1 weekday profile of product 7936 (run 1 of 2)
+                                                      QUERY PLAN                                                       
+-----------------------------------------------------------------------------------------------------------------------
+ Finalize GroupAggregate (actual time=1106.488..1119.955 rows=7.00 loops=1)
+   Group Key: o.order_dow
+   Buffers: shared hit=2970 read=216389
+   ->  Gather Merge (actual time=1106.477..1119.947 rows=21.00 loops=1)
+         Workers Planned: 2
+         Workers Launched: 2
+         Buffers: shared hit=2970 read=216389
+         ->  Partial GroupAggregate (actual time=1016.220..1016.238 rows=7.00 loops=3)
+               Group Key: o.order_dow
+               Buffers: shared hit=2970 read=216389
+               ->  Sort (actual time=1016.196..1016.204 rows=328.33 loops=3)
+                     Sort Key: o.order_dow
+                     Sort Method: quicksort  Memory: 25kB
+                     Buffers: shared hit=2970 read=216389
+                     Worker 0:  Sort Method: quicksort  Memory: 25kB
+                     Worker 1:  Sort Method: quicksort  Memory: 25kB
+                     ->  Nested Loop (actual time=4.179..1015.670 rows=328.33 loops=3)
+                           Buffers: shared hit=2956 read=216389
+                           ->  Parallel Seq Scan on order_products op (actual time=3.491..870.339 rows=328.33 loops=3)
+                                 Filter: (product_id = 7936)
+                                 Rows Removed by Filter: 11272707
+                                 Buffers: shared hit=189 read=215220
+                           ->  Index Scan using orders_pkey on orders o (actual time=0.436..0.436 rows=1.00 loops=985)
+                                 Index Cond: (order_id = op.order_id)
+                                 Index Searches: 985
+                                 Buffers: shared hit=2767 read=1169
+ Planning:
+   Buffers: shared hit=229 read=32
+ Planning Time: 6.630 ms
+ Execution Time: 1120.031 ms
+(30 rows)
+
+=== B1 (run 2 of 2: use this time)
+                                                      QUERY PLAN                                                       
+-----------------------------------------------------------------------------------------------------------------------
+ Finalize GroupAggregate (actual time=1062.490..1089.688 rows=7.00 loops=1)
+   Group Key: o.order_dow
+   Buffers: shared hit=4424 read=214938
+   ->  Gather Merge (actual time=1062.474..1089.679 rows=21.00 loops=1)
+         Workers Planned: 2
+         Workers Launched: 2
+         Buffers: shared hit=4424 read=214938
+         ->  Partial GroupAggregate (actual time=968.077..968.099 rows=7.00 loops=3)
+               Group Key: o.order_dow
+               Buffers: shared hit=4424 read=214938
+               ->  Sort (actual time=968.044..968.053 rows=328.33 loops=3)
+                     Sort Key: o.order_dow
+                     Sort Method: quicksort  Memory: 25kB
+                     Buffers: shared hit=4424 read=214938
+                     Worker 0:  Sort Method: quicksort  Memory: 25kB
+                     Worker 1:  Sort Method: quicksort  Memory: 25kB
+                     ->  Nested Loop (actual time=1.846..967.763 rows=328.33 loops=3)
+                           Buffers: shared hit=4410 read=214938
+                           ->  Parallel Seq Scan on order_products op (actual time=1.797..956.382 rows=328.33 loops=3)
+                                 Filter: (product_id = 7936)
+                                 Rows Removed by Filter: 11272707
+                                 Buffers: shared hit=471 read=214938
+                           ->  Index Scan using orders_pkey on orders o (actual time=0.028..0.028 rows=1.00 loops=985)
+                                 Index Cond: (order_id = op.order_id)
+                                 Index Searches: 985
+                                 Buffers: shared hit=3939
+ Planning:
+   Buffers: shared hit=18
+ Planning Time: 0.190 ms
+ Execution Time: 1089.734 ms
+(30 rows)
+
+=== B2 weekday profile of product 24852 (run 1 of 2)
+                                                           QUERY PLAN                                                           
+--------------------------------------------------------------------------------------------------------------------------------
+ Finalize GroupAggregate (actual time=1547.819..1567.719 rows=7.00 loops=1)
+   Group Key: o.order_dow
+   Buffers: shared hit=12642 read=224572
+   ->  Gather Merge (actual time=1547.811..1567.708 rows=21.00 loops=1)
+         Workers Planned: 2
+         Workers Launched: 2
+         Buffers: shared hit=12642 read=224572
+         ->  Sort (actual time=1450.325..1450.329 rows=7.00 loops=3)
+               Sort Key: o.order_dow
+               Sort Method: quicksort  Memory: 25kB
+               Buffers: shared hit=12642 read=224572
+               Worker 0:  Sort Method: quicksort  Memory: 25kB
+               Worker 1:  Sort Method: quicksort  Memory: 25kB
+               ->  Partial HashAggregate (actual time=1450.296..1450.300 rows=7.00 loops=3)
+                     Group Key: o.order_dow
+                     Batches: 1  Memory Usage: 32kB
+                     Buffers: shared hit=12628 read=224572
+                     Worker 0:  Batches: 1  Memory Usage: 32kB
+                     Worker 1:  Batches: 1  Memory Usage: 32kB
+                     ->  Parallel Hash Join (actual time=944.251..1435.469 rows=163763.67 loops=3)
+                           Hash Cond: (o.order_id = op.order_id)
+                           Buffers: shared hit=12628 read=224572
+                           ->  Parallel Seq Scan on orders o (actual time=0.631..53.556 rows=1140361.00 loops=3)
+                                 Buffers: shared hit=11875 read=9916
+                           ->  Parallel Hash (actual time=942.904..942.905 rows=163763.67 loops=3)
+                                 Buckets: 524288  Batches: 1  Memory Usage: 23360kB
+                                 Buffers: shared hit=753 read=214656
+                                 ->  Parallel Seq Scan on order_products op (actual time=1.363..857.810 rows=163763.67 loops=3)
+                                       Filter: (product_id = 24852)
+                                       Rows Removed by Filter: 11109272
+                                       Buffers: shared hit=753 read=214656
+ Planning:
+   Buffers: shared hit=18
+ Planning Time: 0.190 ms
+ Execution Time: 1567.774 ms
+(35 rows)
+
+=== B2 (run 2 of 2: use this time)
+                                                           QUERY PLAN                                                           
+--------------------------------------------------------------------------------------------------------------------------------
+ Finalize GroupAggregate (actual time=1421.582..1439.333 rows=7.00 loops=1)
+   Group Key: o.order_dow
+   Buffers: shared hit=13206 read=224008
+   ->  Gather Merge (actual time=1421.576..1439.325 rows=21.00 loops=1)
+         Workers Planned: 2
+         Workers Launched: 2
+         Buffers: shared hit=13206 read=224008
+         ->  Sort (actual time=1321.432..1321.434 rows=7.00 loops=3)
+               Sort Key: o.order_dow
+               Sort Method: quicksort  Memory: 25kB
+               Buffers: shared hit=13206 read=224008
+               Worker 0:  Sort Method: quicksort  Memory: 25kB
+               Worker 1:  Sort Method: quicksort  Memory: 25kB
+               ->  Partial HashAggregate (actual time=1321.407..1321.409 rows=7.00 loops=3)
+                     Group Key: o.order_dow
+                     Batches: 1  Memory Usage: 32kB
+                     Buffers: shared hit=13192 read=224008
+                     Worker 0:  Batches: 1  Memory Usage: 32kB
+                     Worker 1:  Batches: 1  Memory Usage: 32kB
+                     ->  Parallel Hash Join (actual time=968.420..1307.124 rows=163763.67 loops=3)
+                           Hash Cond: (o.order_id = op.order_id)
+                           Buffers: shared hit=13192 read=224008
+                           ->  Parallel Seq Scan on orders o (actual time=0.440..46.480 rows=1140361.00 loops=3)
+                                 Buffers: shared hit=12157 read=9634
+                           ->  Parallel Hash (actual time=967.359..967.360 rows=163763.67 loops=3)
+                                 Buckets: 524288  Batches: 1  Memory Usage: 23360kB
+                                 Buffers: shared hit=1035 read=214374
+                                 ->  Parallel Seq Scan on order_products op (actual time=1.083..878.157 rows=163763.67 loops=3)
+                                       Filter: (product_id = 24852)
+                                       Rows Removed by Filter: 11109272
+                                       Buffers: shared hit=1035 read=214374
+ Planning:
+   Buffers: shared hit=18
+ Planning Time: 0.363 ms
+ Execution Time: 1439.393 ms
+(35 rows)
+
+=== B3 products bought together with 7936 (run 1 of 2)
+                                                                       QUERY PLAN                                                                        
+---------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit (actual time=995.822..1009.113 rows=5.00 loops=1)
+   Buffers: shared hit=3819 read=215614
+   ->  Sort (actual time=995.821..1009.111 rows=5.00 loops=1)
+         Sort Key: (count(*)) DESC
+         Sort Method: top-N heapsort  Memory: 25kB
+         Buffers: shared hit=3819 read=215614
+         ->  Finalize GroupAggregate (actual time=994.310..1008.894 rows=3769.00 loops=1)
+               Group Key: op2.product_id
+               Buffers: shared hit=3816 read=215614
+               ->  Gather Merge (actual time=994.305..1008.301 rows=6270.00 loops=1)
+                     Workers Planned: 2
+                     Workers Launched: 2
+                     Buffers: shared hit=3816 read=215614
+                     ->  Sort (actual time=915.027..915.109 rows=2090.00 loops=3)
+                           Sort Key: op2.product_id
+                           Sort Method: quicksort  Memory: 167kB
+                           Buffers: shared hit=3816 read=215614
+                           Worker 0:  Sort Method: quicksort  Memory: 110kB
+                           Worker 1:  Sort Method: quicksort  Memory: 161kB
+                           ->  Partial HashAggregate (actual time=914.527..914.738 rows=2090.00 loops=3)
+                                 Group Key: op2.product_id
+                                 Batches: 1  Memory Usage: 409kB
+                                 Buffers: shared hit=3802 read=215614
+                                 Worker 0:  Batches: 1  Memory Usage: 409kB
+                                 Worker 1:  Batches: 1  Memory Usage: 409kB
+                                 ->  Nested Loop (actual time=2.026..908.963 rows=5205.33 loops=3)
+                                       Buffers: shared hit=3802 read=215614
+                                       ->  Parallel Seq Scan on order_products op1 (actual time=1.297..880.490 rows=328.33 loops=3)
+                                             Filter: (product_id = 7936)
+                                             Rows Removed by Filter: 11272707
+                                             Buffers: shared hit=1129 read=214280
+                                       ->  Index Only Scan using order_products_pk on order_products op2 (actual time=0.075..0.079 rows=15.85 loops=985)
+                                             Index Cond: (order_id = op1.order_id)
+                                             Filter: (product_id <> op1.product_id)
+                                             Rows Removed by Filter: 1
+                                             Heap Fetches: 0
+                                             Index Searches: 985
+                                             Buffers: shared hit=2673 read=1334
+ Planning:
+   Buffers: shared hit=31
+ Planning Time: 0.290 ms
+ Execution Time: 1009.363 ms
+(42 rows)
+
+=== B3 (run 2 of 2: use this time)
+                                                                       QUERY PLAN                                                                        
+---------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit (actual time=913.758..928.801 rows=5.00 loops=1)
+   Buffers: shared hit=5432 read=213998
+   ->  Sort (actual time=913.757..928.799 rows=5.00 loops=1)
+         Sort Key: (count(*)) DESC
+         Sort Method: top-N heapsort  Memory: 25kB
+         Buffers: shared hit=5432 read=213998
+         ->  Finalize GroupAggregate (actual time=912.317..928.589 rows=3769.00 loops=1)
+               Group Key: op2.product_id
+               Buffers: shared hit=5432 read=213998
+               ->  Gather Merge (actual time=912.311..928.020 rows=6294.00 loops=1)
+                     Workers Planned: 2
+                     Workers Launched: 2
+                     Buffers: shared hit=5432 read=213998
+                     ->  Sort (actual time=827.079..827.149 rows=2098.00 loops=3)
+                           Sort Key: op2.product_id
+                           Sort Method: quicksort  Memory: 168kB
+                           Buffers: shared hit=5432 read=213998
+                           Worker 0:  Sort Method: quicksort  Memory: 108kB
+                           Worker 1:  Sort Method: quicksort  Memory: 162kB
+                           ->  Partial HashAggregate (actual time=826.586..826.803 rows=2098.00 loops=3)
+                                 Group Key: op2.product_id
+                                 Batches: 1  Memory Usage: 409kB
+                                 Buffers: shared hit=5418 read=213998
+                                 Worker 0:  Batches: 1  Memory Usage: 409kB
+                                 Worker 1:  Batches: 1  Memory Usage: 409kB
+                                 ->  Nested Loop (actual time=4.602..821.951 rows=5205.33 loops=3)
+                                       Buffers: shared hit=5418 read=213998
+                                       ->  Parallel Seq Scan on order_products op1 (actual time=4.041..807.497 rows=328.33 loops=3)
+                                             Filter: (product_id = 7936)
+                                             Rows Removed by Filter: 11272707
+                                             Buffers: shared hit=1411 read=213998
+                                       ->  Index Only Scan using order_products_pk on order_products op2 (actual time=0.032..0.036 rows=15.85 loops=985)
+                                             Index Cond: (order_id = op1.order_id)
+                                             Filter: (product_id <> op1.product_id)
+                                             Rows Removed by Filter: 1
+                                             Heap Fetches: 0
+                                             Index Searches: 985
+                                             Buffers: shared hit=4007
+ Planning:
+   Buffers: shared hit=20
+ Planning Time: 0.220 ms
+ Execution Time: 929.046 ms
+(42 rows)
+
+=== B4 order history of customer 1 (run 1 of 2)
+                                                       QUERY PLAN                                                       
+------------------------------------------------------------------------------------------------------------------------
+ GroupAggregate (actual time=0.086..0.213 rows=11.00 loops=1)
+   Group Key: o.order_number
+   Buffers: shared hit=39 read=18
+   ->  Nested Loop Left Join (actual time=0.064..0.205 rows=70.00 loops=1)
+         Buffers: shared hit=39 read=18
+         ->  Index Scan using orders_user_order_number_uq on orders o (actual time=0.046..0.047 rows=11.00 loops=1)
+               Index Cond: (user_id = 1)
+               Index Searches: 1
+               Buffers: shared read=4
+         ->  Index Only Scan using order_products_pk on order_products op (actual time=0.013..0.014 rows=6.36 loops=11)
+               Index Cond: (order_id = o.order_id)
+               Heap Fetches: 0
+               Index Searches: 11
+               Buffers: shared hit=39 read=14
+ Planning:
+   Buffers: shared hit=27
+ Planning Time: 0.180 ms
+ Execution Time: 0.231 ms
+(18 rows)
+
+=== B4 (run 2 of 2: use this time)
+                                                       QUERY PLAN                                                       
+------------------------------------------------------------------------------------------------------------------------
+ GroupAggregate (actual time=0.010..0.033 rows=11.00 loops=1)
+   Group Key: o.order_number
+   Buffers: shared hit=57
+   ->  Nested Loop Left Join (actual time=0.006..0.027 rows=70.00 loops=1)
+         Buffers: shared hit=57
+         ->  Index Scan using orders_user_order_number_uq on orders o (actual time=0.003..0.004 rows=11.00 loops=1)
+               Index Cond: (user_id = 1)
+               Index Searches: 1
+               Buffers: shared hit=4
+         ->  Index Only Scan using order_products_pk on order_products op (actual time=0.001..0.002 rows=6.36 loops=11)
+               Index Cond: (order_id = o.order_id)
+               Heap Fetches: 0
+               Index Searches: 11
+               Buffers: shared hit=53
+ Planning:
+   Buffers: shared hit=18
+ Planning Time: 0.107 ms
+ Execution Time: 0.044 ms
+(18 rows)
+
+=== B5 items per department (run 1 of 2)
+                                                         QUERY PLAN                                                         
+----------------------------------------------------------------------------------------------------------------------------
+ Finalize GroupAggregate (actual time=3196.396..3235.279 rows=21.00 loops=1)
+   Group Key: p.department_id
+   Buffers: shared hit=3015 read=213716
+   ->  Gather Merge (actual time=3193.977..3228.437 rows=146405.00 loops=1)
+         Workers Planned: 2
+         Workers Launched: 2
+         Buffers: shared hit=3015 read=213716
+         ->  Sort (actual time=3114.280..3119.087 rows=48801.67 loops=3)
+               Sort Key: p.department_id
+               Sort Method: quicksort  Memory: 3062kB
+               Buffers: shared hit=3015 read=213716
+               Worker 0:  Sort Method: quicksort  Memory: 3061kB
+               Worker 1:  Sort Method: quicksort  Memory: 3061kB
+               ->  Hash Join (actual time=3083.266..3110.034 rows=48801.67 loops=3)
+                     Hash Cond: (op.product_id = p.product_id)
+                     Buffers: shared hit=3001 read=213716
+                     ->  Partial HashAggregate (actual time=3071.486..3080.571 rows=48801.67 loops=3)
+                           Group Key: op.product_id
+                           Batches: 1  Memory Usage: 3097kB
+                           Buffers: shared hit=1693 read=213716
+                           Worker 0:  Batches: 1  Memory Usage: 3097kB
+                           Worker 1:  Batches: 1  Memory Usage: 3097kB
+                           ->  Parallel Seq Scan on order_products op (actual time=0.596..567.508 rows=11273035.33 loops=3)
+                                 Buffers: shared hit=1693 read=213716
+                     ->  Hash (actual time=11.641..11.642 rows=49688.00 loops=3)
+                           Buckets: 65536  Batches: 1  Memory Usage: 2453kB
+                           Buffers: shared hit=1308
+                           ->  Seq Scan on products p (actual time=0.458..4.827 rows=49688.00 loops=3)
+                                 Buffers: shared hit=1308
+ Planning:
+   Buffers: shared hit=25 read=6
+ Planning Time: 1.835 ms
+ Execution Time: 3236.270 ms
+(33 rows)
+
+=== B5 (run 2 of 2: use this time)
+                                                         QUERY PLAN                                                         
+----------------------------------------------------------------------------------------------------------------------------
+ Finalize GroupAggregate (actual time=2601.273..2640.648 rows=21.00 loops=1)
+   Group Key: p.department_id
+   Buffers: shared hit=3297 read=213434
+   ->  Gather Merge (actual time=2598.622..2633.757 rows=146383.00 loops=1)
+         Workers Planned: 2
+         Workers Launched: 2
+         Buffers: shared hit=3297 read=213434
+         ->  Sort (actual time=2523.907..2528.817 rows=48794.33 loops=3)
+               Sort Key: p.department_id
+               Sort Method: quicksort  Memory: 3065kB
+               Buffers: shared hit=3297 read=213434
+               Worker 0:  Sort Method: quicksort  Memory: 3061kB
+               Worker 1:  Sort Method: quicksort  Memory: 3059kB
+               ->  Hash Join (actual time=2497.175..2519.782 rows=48794.33 loops=3)
+                     Hash Cond: (op.product_id = p.product_id)
+                     Buffers: shared hit=3283 read=213434
+                     ->  Partial HashAggregate (actual time=2485.835..2493.532 rows=48794.33 loops=3)
+                           Group Key: op.product_id
+                           Batches: 1  Memory Usage: 3097kB
+                           Buffers: shared hit=1975 read=213434
+                           Worker 0:  Batches: 1  Memory Usage: 3097kB
+                           Worker 1:  Batches: 1  Memory Usage: 3097kB
+                           ->  Parallel Seq Scan on order_products op (actual time=0.590..483.574 rows=11273035.33 loops=3)
+                                 Buffers: shared hit=1975 read=213434
+                     ->  Hash (actual time=11.216..11.217 rows=49688.00 loops=3)
+                           Buckets: 65536  Batches: 1  Memory Usage: 2453kB
+                           Buffers: shared hit=1308
+                           ->  Seq Scan on products p (actual time=0.437..4.560 rows=49688.00 loops=3)
+                                 Buffers: shared hit=1308
+ Planning:
+   Buffers: shared hit=6
+ Planning Time: 0.255 ms
+ Execution Time: 2641.677 ms
+(33 rows)
+
+=== B6 check C09 (only once: it takes the longest)
+                                                                   QUERY PLAN                                                                   
+------------------------------------------------------------------------------------------------------------------------------------------------
+ Aggregate (actual time=21965.823..22378.500 rows=1.00 loops=1)
+   Buffers: shared hit=13078 read=224150, temp read=343854 written=344586
+   ->  Subquery Scan on purchases (actual time=21965.818..22378.494 rows=0.00 loops=1)
+         Filter: (((purchases.nth_purchase = 1) AND (purchases.reordered = 1)) OR ((purchases.nth_purchase > 1) AND (purchases.reordered = 0)))
+         Rows Removed by Filter: 33819106
+         Buffers: shared hit=13078 read=224150, temp read=343854 written=344586
+         ->  WindowAgg (actual time=8975.072..20533.071 rows=33819106.00 loops=1)
+               Window: w1 AS (PARTITION BY o.user_id, op.product_id ORDER BY o.order_number ROWS UNBOUNDED PRECEDING)
+               Storage: Memory  Maximum Storage: 17kB
+               Buffers: shared hit=13078 read=224150, temp read=343854 written=344586
+               ->  Gather Merge (actual time=8975.045..14958.055 rows=33819106.00 loops=1)
+                     Workers Planned: 2
+                     Workers Launched: 2
+                     Buffers: shared hit=13078 read=224150, temp read=343854 written=344586
+                     ->  Sort (actual time=8896.917..10562.618 rows=11273035.33 loops=3)
+                           Sort Key: o.user_id, op.product_id, o.order_number
+                           Sort Method: external merge  Disk: 263800kB
+                           Buffers: shared hit=13078 read=224150, temp read=343854 written=344586
+                           Worker 0:  Sort Method: external merge  Disk: 264248kB
+                           Worker 1:  Sort Method: external merge  Disk: 266264kB
+                           ->  Parallel Hash Join (actual time=2895.678..5156.064 rows=11273035.33 loops=3)
+                                 Hash Cond: (op.order_id = o.order_id)
+                                 Buffers: shared hit=13050 read=224150, temp read=145283 written=145540
+                                 ->  Parallel Seq Scan on order_products op (actual time=0.696..907.971 rows=11273035.33 loops=3)
+                                       Buffers: shared hit=2257 read=213152
+                                 ->  Parallel Hash (actual time=296.151..296.153 rows=1140361.00 loops=3)
+                                       Buckets: 262144  Batches: 32  Memory Usage: 7104kB
+                                       Buffers: shared hit=10793 read=10998, temp written=13120
+                                       ->  Parallel Seq Scan on orders o (actual time=0.499..94.226 rows=1140361.00 loops=3)
+                                             Buffers: shared hit=10793 read=10998
+ Planning:
+   Buffers: shared hit=21
+ Planning Time: 0.199 ms
+ Execution Time: 22423.139 ms
+(34 rows)
+

@@ -1,0 +1,18 @@
+=== Q4.1 Distribution of the customer features (percentiles)
+   feature    | p10  | p25  | median |  p75  |  p90  
+--------------+------+------+--------+-------+-------
+ orders       | 4.00 | 6.00 |  10.00 | 20.00 | 38.00
+ avg_gap_days | 6.67 | 9.81 |  15.00 | 20.63 | 25.14
+ avg_basket   | 3.45 | 5.78 |   9.00 | 13.00 | 17.68
+ reorder_rate | 0.21 | 0.34 |   0.50 |  0.66 |  0.77
+(4 rows)
+
+=== Q4.2 Segment profiles (frequent/occasional x routine/explorer)
+       segment       | customers | pct_customers | pct_orders | avg_orders | avg_gap_days | avg_basket | avg_reorder_rate 
+---------------------+-----------+---------------+------------+------------+--------------+------------+------------------
+ Frequent explorer   |     35300 |          17.1 |       12.7 |       12.3 |         10.6 |        9.2 |            0.343
+ Frequent routine    |     68881 |          33.4 |       61.7 |       30.6 |          9.3 |       10.6 |            0.682
+ Occasional explorer |     63912 |          31.0 |       13.9 |        7.4 |         21.7 |        9.6 |            0.303
+ Occasional routine  |     38116 |          18.5 |       11.8 |       10.6 |         20.6 |       10.2 |            0.633
+(4 rows)
+

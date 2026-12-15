@@ -1,0 +1,20 @@
+# Raw and processed data are not committed (size and licence); see README for download steps
+data/raw/*
+data/processed/*
+data/archive/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+# Python
+__pycache__/
+.venv/
+.ipynb_checkpoints/
+# Credentials
+.env
+# Private working files (not part of the portfolio)
+CLAUDE.md
+Power Bi not for Github/
+report_check*
+reports/powerbi/page_4.png
+# Data derived from the Kaggle dataset (kept local)
+*.pbix
+reports/analysis/q5_product_pairs.csv

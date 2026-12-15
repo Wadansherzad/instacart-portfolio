@@ -1,0 +1,52 @@
+Orders with products (denominator): 3,346,083
+Products analysed (>= 1,000 orders): 5,237
+Pairs bought together in >= 1,000 orders: 12,394
+Pairs with lift > 1: 97.2%   lift > 2: 6,120   lift < 1: 345
+Pairs from the same department: 43.4%
+
+Top 10 pairs by number of orders together:
+                name_a               name_b  orders_ab  support  lift
+Bag of Organic Bananas Organic Hass Avocado      64761   0.0194  2.48
+Bag of Organic Bananas Organic Strawberries      64702   0.0193  1.99
+  Organic Strawberries               Banana      58330   0.0174  1.44
+                Banana      Organic Avocado      55611   0.0166  2.06
+  Organic Baby Spinach               Banana      53395   0.0160  1.44
+Bag of Organic Bananas Organic Baby Spinach      52608   0.0157  1.77
+          Strawberries               Banana      43180   0.0129  1.97
+                Banana          Large Lemon      43038   0.0129  1.82
+  Organic Strawberries Organic Hass Avocado      42333   0.0127  2.33
+Bag of Organic Bananas  Organic Raspberries      42283   0.0126  2.51
+
+Top 10 pairs by lift:
+                                                       name_a                                                                       name_b  orders_ab  support   lift
+          Oh My Yog! Pacific Coast Strawberry Trilayer Yogurt            Oh My Yog! Organic Wild Quebec Blueberry Cream Top Yogurt & Fruit       1530   0.0005 756.55
+Mighty 4 Kale, Strawberry, Amaranth & Greek Yogurt Tots Snack           Mighty 4 Sweet Potato, Blueberry, Millet & Greek Yogurt Tots Snack       1190   0.0004 670.87
+   Organic Fiber & Protein Pear Blueberry & Spinach Baby Food Fiber & Protein Organic Pears, Raspberries, Butternut Squash & Carrots Snack       1108   0.0003 566.68
+               Oh My Yog! Madagascar Vanilla Trilayer Yogyurt            Oh My Yog! Organic Wild Quebec Blueberry Cream Top Yogurt & Fruit       1009   0.0003 550.94
+               Oh My Yog! Madagascar Vanilla Trilayer Yogyurt                          Oh My Yog! Pacific Coast Strawberry Trilayer Yogurt       1255   0.0004 546.47
+                                 Unsweetened Blackberry Water                                                      Raspberry Essence Water       1085   0.0003 538.99
+                    Greek Whole Milk Blended Blueberry Yogurt                            Organic Blended Raspberry Whole Milk Greek Yogurt       1080   0.0003 490.46
+                    Greek Whole Milk Blended Blueberry Yogurt                           Organic Greek Whole Milk Blended Strawberry Yogurt       1495   0.0004 419.89
+            Organic Blended Raspberry Whole Milk Greek Yogurt                           Organic Greek Whole Milk Blended Strawberry Yogurt       1349   0.0004 384.65
+                                       Coconut  Chocolate Bar                                                           Chocolate Sea Salt       1461   0.0004 329.06
+
+Top 10 rules by confidence (if A then B):
+                                                        if_bought                                                                  then_bought  orders_ab  confidence   lift
+Oh My Yog! Organic Wild Quebec Blueberry Cream Top Yogurt & Fruit                          Oh My Yog! Pacific Coast Strawberry Trilayer Yogurt       1530       0.659 756.55
+                                     Almond Milk Blueberry Yogurt                                                Almond Milk Strawberry Yogurt       2782       0.568 321.86
+                        Greek Whole Milk Blended Blueberry Yogurt                           Organic Greek Whole Milk Blended Strawberry Yogurt       1495       0.547 419.89
+              Oh My Yog! Pacific Coast Strawberry Trilayer Yogurt            Oh My Yog! Organic Wild Quebec Blueberry Cream Top Yogurt & Fruit       1530       0.525 756.55
+    Mighty 4 Kale, Strawberry, Amaranth & Greek Yogurt Tots Snack           Mighty 4 Sweet Potato, Blueberry, Millet & Greek Yogurt Tots Snack       1190       0.525 670.87
+                                         Almond Milk Peach Yogurt                                                Almond Milk Strawberry Yogurt       2534       0.521 294.98
+                       Organic Apples, Carrots and Parsnips Puree Stage 1 Apples Sweet Potatoes Pumpkin & Blueberries Organic Pureed Baby Food       1368       0.519 303.21
+                                          Organic Yellow Zucchini                                                             Organic Zucchini       1213       0.518  15.85
+                                          Raspberry Essence Water                                                 Unsweetened Blackberry Water       1085       0.517 538.99
+                Organic Blended Raspberry Whole Milk Greek Yogurt                           Organic Greek Whole Milk Blended Strawberry Yogurt       1349       0.501 384.65
+
+Lowest 5 pairs by lift (bought together LESS often than chance):
+                name_a               name_b  orders_ab  support  lift
+Bag of Organic Bananas               Banana       1204   0.0004 0.021
+          Strawberries Organic Strawberries       1415   0.0004 0.115
+                  Soda               Banana       1460   0.0004 0.267
+         Hass Avocados          Large Lemon       1133   0.0003 0.449
+Bag of Organic Bananas  2% Reduced Fat Milk       2175   0.0007 0.477

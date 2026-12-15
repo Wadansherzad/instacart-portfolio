@@ -1,0 +1,83 @@
+=== Q2.1 Overall: items, orders with products, products ordered, reorder rate
+  items   | orders  | products_ordered | reorder_rate 
+----------+---------+------------------+--------------
+ 33819106 | 3346083 |            49685 |        0.590
+(1 row)
+
+=== Q2.2 Departments: volume, share, reorder rate, products ordered
+   department    |  items  | pct_of_items | reorder_rate | products_ordered | reorder_rank 
+-----------------+---------+--------------+--------------+------------------+--------------
+ produce         | 9888378 |         29.2 |        0.651 |             1684 |            3
+ dairy eggs      | 5631067 |         16.7 |        0.670 |             3449 |            1
+ snacks          | 3006412 |          8.9 |        0.574 |             6264 |            9
+ beverages       | 2804175 |          8.3 |        0.654 |             4364 |            2
+ frozen          | 2336858 |          6.9 |        0.543 |             4007 |           13
+ pantry          | 1956819 |          5.8 |        0.347 |             5370 |           20
+ bakery          | 1225181 |          3.6 |        0.628 |             1516 |            4
+ canned goods    | 1114857 |          3.3 |        0.459 |             2092 |           15
+ deli            | 1095540 |          3.2 |        0.608 |             1322 |            5
+ dry goods pasta |  905340 |          2.7 |        0.462 |             1858 |           14
+ household       |  774652 |          2.3 |        0.403 |             3085 |           17
+ meat seafood    |  739238 |          2.2 |        0.569 |              907 |           11
+ breakfast       |  739069 |          2.2 |        0.561 |             1114 |           12
+ personal care   |  468693 |          1.4 |        0.322 |             6563 |           21
+ babies          |  438743 |          1.3 |        0.578 |             1081 |            7
+ international   |  281155 |          0.8 |        0.370 |             1139 |           19
+ alcohol         |  159294 |          0.5 |        0.571 |             1054 |           10
+ pets            |  102221 |          0.3 |        0.603 |              972 |            6
+ missing         |   77396 |          0.2 |        0.394 |             1258 |           18
+ other           |   38086 |          0.1 |        0.407 |              548 |           16
+ bulk            |   35932 |          0.1 |        0.577 |               38 |            8
+(21 rows)
+
+=== Q2.3 Top 10 aisles by volume (of 134)
+             aisle             | department |  items  | pct_of_items | reorder_rate 
+-------------------------------+------------+---------+--------------+--------------
+ fresh fruits                  | produce    | 3792661 |         11.2 |        0.719
+ fresh vegetables              | produce    | 3568630 |         10.6 |        0.595
+ packaged vegetables fruits    | produce    | 1843806 |          5.5 |        0.639
+ yogurt                        | dairy eggs | 1507583 |          4.5 |        0.687
+ packaged cheese               | dairy eggs | 1021462 |          3.0 |        0.586
+ milk                          | dairy eggs |  923659 |          2.7 |        0.782
+ water seltzer sparkling water | beverages  |  878150 |          2.6 |        0.730
+ chips pretzels                | snacks     |  753739 |          2.2 |        0.589
+ soy lactosefree               | dairy eggs |  664493 |          2.0 |        0.692
+ bread                         | bakery     |  608469 |          1.8 |        0.671
+(10 rows)
+
+=== Q2.4 Top 10 products by volume
+      product_name      |           aisle            | items  | reorder_rate 
+------------------------+----------------------------+--------+--------------
+ Banana                 | fresh fruits               | 491291 |        0.845
+ Bag of Organic Bananas | fresh fruits               | 394930 |        0.834
+ Organic Strawberries   | fresh fruits               | 275577 |        0.778
+ Organic Baby Spinach   | packaged vegetables fruits | 251705 |        0.774
+ Organic Hass Avocado   | fresh fruits               | 220877 |        0.798
+ Organic Avocado        | fresh fruits               | 184224 |        0.761
+ Large Lemon            | fresh fruits               | 160792 |        0.698
+ Strawberries           | fresh fruits               | 149445 |        0.700
+ Limes                  | fresh fruits               | 146660 |        0.682
+ Organic Whole Milk     | milk                       | 142813 |        0.831
+(10 rows)
+
+=== Q2.5 Top 10 products by reorder rate (only products with at least 1,000 items)
+          product_name           |             aisle             | items  | reorder_rate 
+---------------------------------+-------------------------------+--------+--------------
+ Half And Half Ultra Pasteurized | milk                          |   2995 |        0.861
+ Whole Organic Omega 3 Milk      | milk                          |   9410 |        0.860
+ Organic Lactose Free Whole Milk | soy lactosefree               |   8742 |        0.859
+ Organic Homogenized Whole Milk  | milk                          |   4095 |        0.858
+ Ultra-Purified Water            | water seltzer sparkling water |   1524 |        0.857
+ Milk, Organic, Vitamin D        | milk                          |  20770 |        0.855
+ Organic Reduced Fat Milk        | milk                          |  36869 |        0.852
+ Goat Milk                       | milk                          |   5353 |        0.850
+ Banana                          | fresh fruits                  | 491291 |        0.845
+ Organic Lowfat 1% Milk          | milk                          |  15352 |        0.841
+(10 rows)
+
+=== Q2.6 Concentration (Pareto): how many products make 50% / 80% of all items?
+ products_for_50pct | products_for_80pct | products_ordered | pct_products_for_80pct 
+--------------------+--------------------+------------------+------------------------
+                790 |               4559 |            49685 |                    9.2
+(1 row)
+
