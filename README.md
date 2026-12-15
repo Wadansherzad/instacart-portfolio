@@ -130,7 +130,8 @@ step on my own PostgreSQL server, built the 10-page Power BI report, and compare
 AI makes the work faster, but it does not make it correct. Two examples from this project:
 
 - **The first data load failed on my server.** The script had worked in a test, but my computer used a different text
-  encoding. After the fix, all six tables had the expected number of rows.
+  encoding. Claude found the cause and fixed the script; I re-ran the load and checked that all six tables had the
+  expected number of rows.
 - **A chart looked fine but was wrong.** It showed the same reorder rate, 59.0%, for every position in the cart. The
   measure used a table with no link to the cart data. The corrected chart shows the real pattern: a fall from 67.9% to
   50.1%.
