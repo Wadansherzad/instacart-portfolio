@@ -125,16 +125,17 @@ the project folder.
 ## How I worked with AI
 
 I used Claude as a development and learning assistant. It drafted most of the SQL, Python and documentation. I ran every
-step on my own PostgreSQL server, built the 10-page Power BI report, and compared its pages with values calculated in SQL.
+step on my own PostgreSQL server and built the 10-page Power BI report. Together, we compared the report with values
+calculated in SQL.
 
-AI makes the work faster, but it does not make it correct. Two examples from this project:
+AI makes the work faster, but every result still needs a check. I solved two problems with Claude's help:
 
-- **The first data load failed on my server.** The script had worked in a test, but my computer used a different text
-  encoding. Claude found the cause and fixed the script; I re-ran the load and checked that all six tables had the
-  expected number of rows.
-- **A chart looked fine but was wrong.** It showed the same reorder rate, 59.0%, for every position in the cart. The
-  measure used a table with no link to the cart data. The corrected chart shows the real pattern: a fall from 67.9% to
-  50.1%.
+- **The first data load failed.** I ran the script on my server and it stopped with an error in the product file. The
+  cause was a different text encoding on my computer. After the fix, I ran the load again and checked that all six tables
+  had the expected number of rows.
+- **A chart showed the same value everywhere.** Every position in the cart had a reorder rate of 59.0%. I traced this to
+  the measure in the chart: it read the product table, which the filter for the cart position does not reach. I replaced
+  it with a measure on the cart table. The line now falls from 67.9% to 50.1%, as in the SQL results.
 
 Before data analytics, I worked for more than 10 years in monitoring, evaluation and grant management. Checking the
 evidence before reporting a result was part of that work, and I use the same habit with AI.
